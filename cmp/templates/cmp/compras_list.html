@@ -11,6 +11,7 @@
       <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
         <div class="dropdown-header">Acciones:</div>
         <a class="dropdown-item" href="{% url 'cmp:compras_new' %}"><i class="fas fa-plus"></i> Nueva Compra</a>
+        <a class="dropdown-item" href="{% url 'cmp:compras_print_all' %}" target="reportes"><i class="fas fa-print"></i> Listado de Compras</a>
       </div>
     </div>
   </div>
@@ -47,7 +48,7 @@
           <td>{{item.estado|yesno:"Activo,Inactivo"}}</td>
           <td>
             <a class="btn btn-warning btn-circle" href="{% url 'cmp:compras_edit' item.id %}"><i class="far fa-edit"></i></a>
-            {% comment %} <a class="btn btn-success btn-circle" href="{% url 'cmp:compras_print_one' item.id %}" target="reportes"><i class="fas fa-print"></i></a> {% endcomment %}
+            <a class="btn btn-success btn-circle" href="{% url 'cmp:compras_print_one' item.id %}" target="reportes"><i class="fas fa-print"></i></a>
           </td>
         </tr>
         {% endfor %}
